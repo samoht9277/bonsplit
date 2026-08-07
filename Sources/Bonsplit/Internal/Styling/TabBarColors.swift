@@ -280,6 +280,19 @@ enum TabBarColors {
         NSColor.controlAccentColor.bonsplitSaturating(by: saturation)
     }
 
+    /// Active tab indicator honoring `chromeColors.accentHex`, falling back to the
+    /// system accent color when the host supplies none.
+    static func nsColorActiveIndicator(
+        for appearance: BonsplitConfiguration.Appearance,
+        saturation: Double
+    ) -> NSColor {
+        guard let value = appearance.chromeColors.accentHex,
+              let accent = NSColor(bonsplitHex: value) else {
+            return nsColorActiveIndicator(saturation: saturation)
+        }
+        return accent.bonsplitSaturating(by: saturation)
+    }
+
     static var focusRing: Color {
         Color.accentColor.opacity(0.5)
     }
